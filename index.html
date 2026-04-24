@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanceFlow | Gestão & Apoio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+        .transaction-item:hover .delete-btn { opacity: 1; }
+        .btn-mercadopago { background-color: #009EE3; transition: all 0.3s ease; }
+        .btn-mercadopago:hover { background-color: #007EB5; transform: translateY(-2px); }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-2xl mx-auto">
+        <header class="flex justify-between items-center mb-8 bg-white p-6 rounded-2xl shadow-sm">
+            <div>
+                <h1 class="text-2xl font-bold text-indigo-600">FinanceFlow</h1>
+                <p class="text-slate-500 text-sm">Sua gestão financeira moderna</p>
+            </div>
+            <div class="bg-indigo-100 p-3 rounded-full text-indigo-600">
+                <i class="fas fa-wallet"></i>
+            </div>
+        </header>
+
+        <div class="bg-indigo-600 rounded-3xl p-8 mb-8 text-white shadow-xl shadow-indigo-200">
+            <p class="opacity-80 text-sm mb-1 text-center md:text-left">Saldo Total Disponível</p>
+            <h2 id="balance" class="text-4xl md:text-5xl font-bold mb-8 text-center md:text-left tracking-tight">R$ 0,00</h2>
+            
+            <div class="grid grid-cols-2 gap-4 border-t border-indigo-400/50 pt-6">
+                <div class="border-r border-indigo-400/50">
+                    <p class="opacity-80 text-[10px] uppercase font-bold tracking-widest">Entradas</p>
+                    <p id="money-plus" class="text-lg md:text-xl font-semibold">+ R$ 0,00</p>
+                </div>
+                <div class="pl-4">
+                    <p class="opacity-80 text-[10px] uppercase font-bold tracking-widest text-right md:text-left">Saídas</p>
+                    <p id="money-minus" class="text-lg md:text-xl font-semibold text-right md:text-left">- R$ 0,00</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl shadow-sm mb-8">
+            <h3 class="text-slate-700 font-bold mb-4 flex items-center gap-2">
+                <i class="fas fa-plus-circle text-indigo-500"></i> Nova Transação
+            </h3>
+            <form id="form" class="space-y-4">
+                <input type="text" id="text" placeholder="Descrição (ex: Aluguel, Job Freelance)" 
+                    class="w-full p-4 rounded-xl border border-slate-200 focus:ring-2 focus:ring-indigo-500 outline-none transition text-slate-700">
+                
+                <div class="flex flex-col md:flex-row gap-4">
+                    <input type="number" step="0.01" id="amount" placeholder="Valor R$ 0,00" 
+                        class="w-full md:w-2/3 p-4 rounded-xl border border-slate-200 focus:ring-2 focus:ring-indigo-500 outline-none transition">
+                    
+                    <select id="type" class="w-full md:w-1/3 p-4 rounded-xl border border-slate-200 focus:ring-2 focus:ring-indigo-500 outline-none bg-white cursor-pointer font-medium text-slate-600">
+                        <option value="plus" class="text-green-600">↑ Entrada</option>
+                        <option value="minus" class="text-red-600">↓ Saída</option>
+                    </select>
+                </div>
+
+                <button class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 rounded-xl transition-all active:scale-[0.98] shadow-lg shadow-indigo-100">
+                    Confirmar Transação
+                </button>
+            </form>
+        </div>
+
+        <div class="mb-12">
+            <div class="flex justify-between items-center mb-6 px-2">
+                <h3 class="text-slate-700 font-bold">Histórico Recente</h3>
+                <span id="items-count" class="text-[10px] bg-slate-200 text-slate-500 px-3 py-1 rounded-full font-bold uppercase tracking-tighter">0 Itens</span>
+            </div>
+            <ul id="list" class="space-y-3">
+                </ul>
+        </div>
+
+        <div class="mt-12 p-8 rounded-3xl bg-slate-900 text-white shadow-2xl relative overflow-hidden">
+            <div class="relative z-10">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="bg-indigo-500/20 p-3 rounded-2xl border border-indigo-500/30">
+                        <i class="fas fa-heart text-indigo-400 animate-pulse text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-xl tracking-tight">Apoie este Projeto</h3>
+                        <p class="text-slate-400 text-xs">Mantenha o FinanceFlow evoluindo</p>
+                    </div>
+                </div>
+                
+                <p class="text-sm text-slate-300 mb-8 leading-relaxed">
+                    Sua contribuição via <strong>Mercado Pago</strong> nos ajuda a implementar novos gráficos, categorias e recursos de exportação.
+                </p>
+
+                <a href="https://mpago.la/2cykAcD" target="_blank" 
+                   class="btn-mercadopago flex justify-center items-center gap-3 w-full py-5 rounded-2xl font-bold text-white shadow-xl">
+                    <i class="fas fa-hand-holding-usd text-2xl"></i>
+                    APOIAR VIA MERCADO PAGO
+                </a>
+                
+                <div class="flex justify-center items-center gap-4 mt-6 opacity-30">
+                    <i class="fab fa-cc-visa text-xl"></i>
+                    <i class="fab fa-cc-mastercard text-xl"></i>
+                    <i class="fas fa-university"></i>
+                    <span class="text-[9px] font-bold tracking-widest uppercase">Pagamento 100% Seguro</span>
+                </div>
+            </div>
+            <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-indigo-600/10 rounded-full blur-3xl"></div>
+        </div>
+    </div>
+
+    <script>
+        const balanceEl = document.getElementById('balance');
+        const moneyPlusEl = document.getElementById('money-plus');
+        const moneyMinusEl = document.getElementById('money-minus');
+        const listEl = document.getElementById('list');
+        const formEl = document.getElementById('form');
+        const textEl = document.getElementById('text');
+        const amountEl = document.getElementById('amount');
+        const typeEl = document.getElementById('type');
+        const countEl = document.getElementById('items-count');
+
+        // Carregar do LocalStorage
+        const localStorageTransactions = JSON.parse(localStorage.getItem('transactions'));
+        let transactions = localStorage.getItem('transactions') !== null ? localStorageTransactions : [];
+
+        function updateLocalStorage() {
+            localStorage.setItem('transactions', JSON.stringify(transactions));
+        }
+
+        function addTransaction(e) {
+            e.preventDefault();
+
+            if (textEl.value.trim() === '' || amountEl.value.trim() === '') {
+                alert('Por favor, preencha a descrição e o valor da transação.');
+                return;
+            }
+
+            let value = parseFloat(amountEl.value);
+            // Ajusta o sinal com base no seletor de tipo
+            if (typeEl.value === 'minus') value = -Math.abs(value);
+
+            const transaction = {
+                id: Math.floor(Math.random() * 100000000),
+                text: textEl.value,
+                amount: value,
+                date: new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' })
+            };
+
+            transactions.push(transaction);
+            init();
+            updateLocalStorage();
+
+            textEl.value = '';
+            amountEl.value = '';
+        }
+
+        function removeTransaction(id) {
+            if(confirm("Deseja excluir esta transação?")) {
+                transactions = transactions.filter(t => t.id !== id);
+                updateLocalStorage();
+                init();
+            }
+        }
+
+        function addTransactionDOM(transaction) {
+            const isExpense = transaction.amount < 0;
+            const item = document.createElement('li');
+
+            item.classList.add('transaction-item', 'flex', 'justify-between', 'items-center', 'bg-white', 'p-5', 'rounded-2xl', 'shadow-sm', 'border-r-4', isExpense ? 'border-red-500' : 'border-green-500', 'transition-all', 'duration-300');
+
+            item.innerHTML = `
+                <div>
+                    <span class="block text-slate-700 font-semibold leading-tight">${transaction.text}</span>
+                    <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">${transaction.date}</span>
+                </div>
+                <div class="flex items-center gap-5">
+                    <span class="font-bold text-lg ${isExpense ? 'text-red-500' : 'text-green-600'}">
+                        ${isExpense ? '-' : '+'} R$ ${Math.abs(transaction.amount).toLocaleString('pt-BR', {minimumFractionDigits: 2})}
+                    </span>
+                    <button onclick="removeTransaction(${transaction.id})" class="delete-btn md:opacity-0 text-slate-300 hover:text-red-500 transition-all p-2">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                </div>
+            `;
+
+            listEl.appendChild(item);
+        }
+
+        function updateValues() {
+            const amounts = transactions.map(t => t.amount);
+            const total = amounts.reduce((acc, item) => (acc += item), 0).toFixed(2);
+            const income = amounts.filter(item => item > 0).reduce((acc, item) => (acc += item), 0).toFixed(2);
+            const expense = (amounts.filter(item => item < 0).reduce((acc, item) => (acc += item), 0) * -1).toFixed(2);
+
+            balanceEl.innerText = `R$ ${parseFloat(total).toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+            moneyPlusEl.innerText = `+ R$ ${parseFloat(income).toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+            moneyMinusEl.innerText = `- R$ ${parseFloat(expense).toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+            countEl.innerText = `${transactions.length} transações`;
+        }
+
+        function init() {
+            listEl.innerHTML = '';
+            transactions.slice().reverse().forEach(addTransactionDOM); // Mostra as mais recentes primeiro
+            updateValues();
+        }
+
+        formEl.addEventListener('submit', addTransaction);
+        init();
+    </script>
+</body>
+</html>
